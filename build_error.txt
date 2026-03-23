@@ -1,0 +1,28 @@
+Node.js version v25.4.0 detected.
+Odd numbered Node.js versions will not enter LTS status and should not be used for production. For more information, please see https://nodejs.org/en/about/previous-releases/.
+[33mΓ¥»[39m Building...
+[32mΓ£ö[39m Building...
+[35mPrerendered 0 static routes.[39m
+Application bundle generation failed. [6.572 seconds] - 2026-03-18T17:29:31.360Z
+
+Γû▓ [WARNING] NG8113: TimeAgoPipe is not used within the template of FavorDetailComponent [plugin angular-compiler]
+
+    src/app/components/favor-detail/favor-detail.ts:46:87:
+      46 Γöé ... MatSnackBarModule, FormsModule, TimeAgoPipe, FavorChatComponent],
+         Γò╡                                     ~~~~~~~~~~~
+
+
+Γû▓ [WARNING] NG8113: FavorChatComponent is not used within the template of FavorDetailComponent [plugin angular-compiler]
+
+    src/app/components/favor-detail/favor-detail.ts:46:100:
+      46 Γöé ... MatSnackBarModule, FormsModule, TimeAgoPipe, FavorChatComponent],
+         Γò╡                                                  ~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing block. The block may have been closed earlier. Did you forget to close the <div> element? If you meant to write the `}` character, you should use the "&#125;" HTML entity instead. [plugin angular-compiler]
+
+    src/app/components/favor-detail/favor-detail.ts:472:6:
+      472 Γöé       }
+          Γò╡       ^
+
+

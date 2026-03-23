@@ -1,0 +1,48 @@
+/* Active nav indicator — emerald top border + bold text + glow */
+.active-nav {
+  color: #059669 !important;
+  font-weight: 600;
+  position: relative;
+}
+.active-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 3px;
+  background: #059669;
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 1px 6px rgba(5, 150, 105, 0.4);
+}
+.active-nav mat-icon {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* FAB pulse animation */
+@keyframes fab-pulse {
+  0%, 100% { box-shadow: 0 4px 6px -1px rgba(5,150,105,.3); }
+  50% { box-shadow: 0 0 0 8px rgba(5,150,105,.15), 0 4px 6px -1px rgba(5,150,105,.3); }
+}
+.fab-pulse {
+  animation: fab-pulse 2s ease-in-out infinite;
+}
+
+/* Onboarding modal animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fadeIn { animation: fadeIn 0.3s ease-out; }
+.animate-slideUp { animation: slideUp 0.4s ease-out; }
+
+/* CTA pulse after selection */
+@keyframes pulse-subtle {
+  0%, 100% { box-shadow: 0 10px 15px -3px rgb(16 185 129 / 0.3); }
+  50% { box-shadow: 0 10px 25px -3px rgb(16 185 129 / 0.5); }
+}
+.animate-pulse-subtle { animation: pulse-subtle 2s ease-in-out infinite; }

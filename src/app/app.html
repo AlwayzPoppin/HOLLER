@@ -1,0 +1,104 @@
+<div class="min-h-screen bg-slate-50 font-[Nunito] text-slate-900">
+  <!-- Show app shell only when logged in -->
+  @if (auth.isLoggedIn()) {
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+        <a routerLink="/" class="flex items-center gap-2 no-underline">
+          <img src="icons/holler-logo.jpg" alt="Holler" class="w-7 h-7 rounded-lg object-cover" />
+          <span class="text-xl font-extrabold tracking-tight text-slate-900">Holler</span>
+        </a>
+        <div class="flex items-center gap-2">
+          <!-- Profile Button (opens dropdown) -->
+          <div class="relative">
+            <button (click)="profileOpen = !profileOpen" class="flex items-center gap-2 p-1 rounded-full hover:bg-slate-100 transition-colors">
+              @if (auth.user()?.photoURL) {
+                <img [src]="auth.user()!.photoURL" class="w-8 h-8 rounded-full ring-2 ring-emerald-200" alt="avatar">
+              } @else {
+                <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold">
+                  {{ (auth.user()?.displayName || auth.user()?.email || '?')[0] | uppercase }}
+                </div>
+              }
+              <span class="hidden sm:block text-sm font-semibold text-slate-700">{{ (auth.user()?.displayName || 'User').split(' ')[0] }}</span>
+            </button>
+
+            <!-- Profile Dropdown -->
+            @if (profileOpen) {
+              <div class="fixed inset-0" (click)="profileOpen = false"></div>
+              <div class="absolute right-0 top-12 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
+                <div class="px-4 py-2 border-b border-slate-100">
+                  <div class="text-sm font-semibold text-slate-900">{{ auth.user()?.displayName || 'User' }}</div>
+                  <div class="text-xs text-slate-400">{{ auth.user()?.email }}</div>
+                </div>
+                <a routerLink="/profile" (click)="profileOpen = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+                  <mat-icon class="text-[18px] h-[18px] w-[18px] text-emerald-500">person</mat-icon>
+                  Edit Profile
+                </a>
+                <a routerLink="/settings" (click)="profileOpen = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+                  <mat-icon class="text-[18px] h-[18px] w-[18px] text-slate-400">settings</mat-icon>
+                  Settings
+                </a>
+                <a href="mailto:dev@hollerapp.com?subject=Holler%20Feedback" (click)="profileOpen = false" class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+                  <mat-icon class="text-[18px] h-[18px] w-[18px] text-purple-500">email</mat-icon>
+                  Email Developer
+                </a>
+                <button (click)="auth.logout(); profileOpen = false" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors cursor-pointer">
+                  <mat-icon class="text-[18px] h-[18px] w-[18px]">logout</mat-icon>
+                  Sign Out
+                </button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="py-6 pb-24">
+      <router-outlet />
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-10">
+      <div class="max-w-3xl mx-auto grid grid-cols-5 items-end">
+        <a routerLink="/" routerLinkActive="active-nav" [routerLinkActiveOptions]="{ exact: true }" class="nav-item flex flex-col items-center py-2 text-slate-400 hover:text-emerald-600 transition-colors">
+          <mat-icon class="text-[22px] h-[22px] w-[22px]">explore</mat-icon>
+          <span class="text-[10px] font-medium mt-0.5">Discover</span>
+        </a>
+        <a routerLink="/map" routerLinkActive="active-nav" class="nav-item flex flex-col items-center py-2 text-slate-400 hover:text-emerald-600 transition-colors">
+          <mat-icon class="text-[22px] h-[22px] w-[22px]">map</mat-icon>
+          <span class="text-[10px] font-medium mt-0.5">Map</span>
+        </a>
+
+        <!-- FAB-style Post button (centered) -->
+        <a routerLink="/request" routerLinkActive #postActive="routerLinkActive" (click)="haptic()" class="flex flex-col items-center -mt-5">
+          <div class="w-14 h-14 rounded-full flex items-center justify-center transition-all"
+            [class]="postActive.isActive
+              ? 'bg-emerald-100 text-emerald-600 ring-2 ring-emerald-400 shadow-none'
+              : 'bg-emerald-600 text-white shadow-lg shadow-emerald-200 hover:bg-emerald-700 hover:scale-105 active:scale-95 fab-pulse'">
+            <mat-icon class="text-[28px] h-[28px] w-[28px]">{{ postActive.isActive ? 'edit_note' : 'add' }}</mat-icon>
+          </div>
+          <span class="text-[10px] font-semibold mt-1 text-emerald-600">Post</span>
+        </a>
+
+        <a routerLink="/my-favors" routerLinkActive="active-nav" class="nav-item flex flex-col items-center py-2 text-slate-400 hover:text-emerald-600 transition-colors">
+          <mat-icon class="text-[22px] h-[22px] w-[22px]">assignment</mat-icon>
+          <span class="text-[10px] font-medium mt-0.5">Tasks</span>
+        </a>
+        <a routerLink="/stats" routerLinkActive="active-nav" class="nav-item flex flex-col items-center py-2 text-slate-400 hover:text-emerald-600 transition-colors">
+          <mat-icon class="text-[22px] h-[22px] w-[22px]">bar_chart</mat-icon>
+          <span class="text-[10px] font-medium mt-0.5">Stats</span>
+        </a>
+      </div>
+    </nav>
+  } @else if (auth.loading()) {
+    <!-- Auth loading state -->
+    <div class="min-h-screen flex items-center justify-center">
+      <div class="text-center">
+        <mat-icon class="animate-spin text-emerald-500 text-4xl h-10 w-10 mb-3">refresh</mat-icon>
+        <p class="text-slate-500 text-sm">Loading...</p>
+      </div>
+    </div>
+  } @else {
+    <!-- Not logged in — show login route content -->
+    <router-outlet />
+  }
+</div>
